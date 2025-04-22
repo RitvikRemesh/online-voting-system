@@ -1,0 +1,194 @@
+{#{% extends 'temp/main admin.html' %}#}
+{#{% block base %}#}
+{#<!DOCTYPE html>#}
+{##}
+{#<html xmlns="http://www.w3.org/1999/html">#}
+{#<head>#}
+{##}
+{#	<title>student</title>#}
+{##}
+{##}
+{#</head>#}
+{#<body>#}
+{##}
+{##}
+{#	<center>#}
+{#     <h1><font color="black"> student</font></h1>#}
+{#     <form method="post">#}
+{#         {% csrf_token %}#}
+{#     	<table>#}
+{#            <tr>#}
+{#                <td><font size="5"> Name</font></td>#}
+{#                <td><input type="text" name="txt"></td>#}
+{##}
+{#     	</tr>#}
+{#     	<tr>#}
+{#     		<td>date of birth</td>#}
+{#     		<td><input type="date" name="dte"></td>#}
+{##}
+{#     	</tr>#}
+{#     	<tr>#}
+{#     		<td>phone</td>#}
+{#     		<td><input type="tel" name="phone"></td>#}
+{#     	</tr>#}
+{#     	<tr>#}
+{#     		<td>gender</td>#}
+{#     		<td><input type="radio" name="gender" value="male">male#}
+{#     			<input type="radio" name="gender" value="female">female#}
+{#     			<input type="radio" name="gender" value="others">others</td>#}
+{#     	</tr>#}
+{#     	<tr>#}
+{#     		<td>Department</td>#}
+{#     		<td><select name="dept">#}
+{#     			<option>----SELECT----</option>#}
+{#     			<option value="Computer Science">BCA</option>#}
+{#     			<option value="Commerce">commerce</option>#}
+{#     			<option value="MCJ">MCJ</option>#}
+{#     			<option value="Economics">economics</option>#}
+{#     			<option value="Management">management</option>#}
+{#     			<option value="English">english</option>#}
+{#     		</select></td>#}
+{#     	</tr>#}
+{#     	<tr>#}
+{#     		<td>class</td>#}
+{#     		<td><select name="class">#}
+{#     			<option>----SELECT----</option>#}
+{#     			<option value="BCA">BCA</option>#}
+{#     			<option value="CS">CS</option>#}
+{#     			<option value="maths">maths</option>#}
+{#     			<option value="english">english</option>#}
+{#     			<option value="economics">economics</option>#}
+{#     			<option value="MCJ">MCJ</option>#}
+{#     			<option value="BBA">BBA</option>#}
+{#     			<option value="Bcom CA">Bcom CA</option>#}
+{#     			<option value="Bcom finance">Bcom finance</option>#}
+{#     		</select></td>#}
+{#     	</tr>#}
+{#     	<tr>#}
+{#     		<td>year</td>#}
+{#     		<td><select name="year">#}
+{#     			<option>----SELECT----</option>#}
+{#     			<option value="UG 1st year">UG 1st year</option>#}
+{#     			<option value="UG 2nd year">UG 2st year</option>#}
+{#     			<option value="UG 3rd year">UG 3rd year</option>#}
+{#     			<option value="PG 1st year">PG 1st year</option>#}
+{#     			<option value="PG 2nd year">PG 2nd year</option>#}
+{#     		</select></td>#}
+{##}
+{##}
+{#     	</tr>#}
+{#     	<tr>#}
+{#     		<td></td>#}
+{#     		<td><input type="submit" name="smt" value="submit"></td>#}
+{#     	</tr>#}
+{#     	</table>#}
+{#     </form>#}
+{#     </center>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+<!DOCTYPE html>
+<!---Coding By CodingLab | www.codinglabweb.com--->
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Registration Form in HTML CSS</title>
+    <!---Custom CSS File--->
+    <link rel="stylesheet" href="/static/assets/css/from_style.css" />
+  </head>
+  <body>
+    <section class="container">
+      <header>Registration Form</header>
+{#      <form action="#" class="form">#}
+          <form method="post" class="form" enctype="multipart/form-data">
+          {% csrf_token %}
+        <div class="input-box">
+          <label> Name</label>
+          <input type="text" name="txt" placeholder="Enter Full Name" required />
+        </div>
+          <div class="input-box">
+            <label>Date Of Birth</label>
+            <input type="date" name="dte" placeholder="Date Of Birth" required />
+          </div>
+             <div class="column">
+          <div class="input-box">
+            <label>Phone Number</label>
+            <input type="tel"  name="phone" placeholder="Enter phone number" required pattern="[0-9]{10}" minlength="10" maxlength="10"/>
+          </div>
+        </div>
+        <div class="gender-box">
+          <h3>Gender</h3>
+          <div class="gender-option">
+            <div class="gender">
+              <input type="radio" id="check-male" name="gender" value="male" checked />
+              <label for="check-male">male</label>
+            </div>
+            <div class="gender">
+              <input type="radio" id="check-female" name="gender" value="female" checked/>
+              <label for="check-female">Female</label>
+            </div>
+            <div class="gender">
+              <input type="radio" id="check-other" name="gender" value="others" checked/>
+              <label for="check-others">Others</label>
+            </div>
+          </div>
+        </div>
+        <div class="input-box address">
+          <label>Department</label>
+          <div class="column">
+            <div class="select-box">
+              <select name="dept" required>
+                  <option>Select</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Commerce">Commerce</option>
+                <option value="English">English</option>
+                <option value="Management">Management</option>
+                <option value="Economics">Economics</option>
+                  <option value="Mass Communication ANd Journalism">Mass Communication And Journalism</option>
+              </select>
+            </div>
+
+          </div>
+            <label>Class</label>
+             <div class="column">
+            <div class="select-box">
+              <select name="class" required>
+                  <option>Select</option>
+                <option value="BCA">BCA</option>
+                <option value="BSC Computer Science"> BSC Computer Science</option>
+                <option value="B.Com CA">B.Com CA</option>
+                <option value="B.Com Finanace">B.Com Finanace</option>
+                <option value="BA English">BA English</option>
+                  <option value="BBA">BBA</option>
+                  <OPTION value="BA Economics">BA Economics</OPTION>
+                  <option value="BA Mass Communication And Journalism">BA Mass Communication And Journalism</option>
+                  <option value="M.Com">M.Com</option>
+                  <option value="MA English">MA English</option>
+              </select>
+
+            </div>
+
+          </div>
+            <label>Year</label>
+             <div class="column">
+            <div class="select-box">
+              <select name="year" required>
+                  <option>Select</option>
+                <option value="UG 1st Year">UG 1st Year</option>
+                <option value="UG 2nd Year">UG 2nd Year</option>
+                <option value="UG 3rd Year">UG 3rd Year</option>
+                <option value="PG 1st Year">PG 1st Year</option>
+                <option value="PG 2nd Year">PG 2nd Year</option>
+              </select>
+            </div>
+
+          </div>
+        </div>
+              <button><input type="submit" name="smt" value="submit" style="border: none;background: rgb(130, 106, 251);color: white;"></button>
+      </form>
+    </section>
+  </body>
+</html>

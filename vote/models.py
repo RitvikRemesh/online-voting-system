@@ -1,0 +1,18 @@
+from django.db import models
+from student.models import Student
+from request_voting.models import Request
+# Create your models here.
+class Vote(models.Model):
+    vote_id = models.AutoField(primary_key=True)
+    # student_id = models.IntegerField()
+    student=models.ForeignKey(Student,on_delete=models.CASCADE)
+    vote = models.CharField(max_length=45)
+    # request_id = models.IntegerField()
+    request=models.ForeignKey(Request,on_delete=models.CASCADE)
+    vpost = models.CharField(max_length=45)
+
+    class Meta:
+        managed = False
+        db_table = 'vote'
+
+

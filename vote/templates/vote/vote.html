@@ -1,0 +1,120 @@
+{#{% extends 'temp/main student.html' %}#}
+{#{% block base %}#}
+{#<!DOCTYPE html>#}
+{#<html>#}
+{#<head>#}
+{#     <title>vote</title>#}
+{#</head>#}
+{#<body>#}
+{#<center>#}
+{#     <h1>VOTE</h1>#}
+{#     <form method="post">#}
+{#         {% csrf_token %}#}
+{#          <table>#}
+{#               <tr>#}
+{#                   <td>Candidate</td>#}
+{#                   <td><select name="rr">#}
+{#                       {% for i in b %}#}
+{#                       <option value="{{ i.request_id }}">{{ i.student.name }}</option>#}
+{#                       {% endfor %}#}
+{##}
+{##}
+{#                   </select></td>#}
+{#               </tr>#}
+{#                <tr>#}
+{#                   <td>Candidate</td>#}
+{#                   <td><select name="nn">#}
+{#                       {% for i in b %}#}
+{#                       <option value="{{ i.request_id }}">{{ i.position }}</option>#}
+{#                       {% endfor %}#}
+{##}
+{##}
+{#                   </select></td>#}
+{#                </tr>#}
+{#                    <tr>#}
+{#                         <td></td>#}
+{#                    <td><input type="submit" name="btn" value="submit"></td>#}
+{#               </tr>#}
+{#          </table>#}
+{#     </form>#}
+{#</center>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+<!DOCTYPE html>
+<!---Coding By CodingLab | www.codinglabweb.com--->
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Registration Form in HTML CSS</title>
+    <!---Custom CSS File--->
+    <link rel="stylesheet" href="/static/assets/css/from_style.css" />
+      <!-- Vendor CSS Files -->
+  <link href="/static/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="/static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/static/assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="/static/assets/css/style.css" rel="stylesheet">
+
+  </head>
+  <body>
+   <!-- ======= Header ======= -->
+  <header id="header" class="fixed-top header-transparent" STYLE="background-color: grey">
+
+      </div>
+
+      <nav id="navbar" class="navbar">
+        <ul>
+          <li><a class="nav-link scrollto active" href="/temp/student/">HOME</a></li>
+        </ul>
+          <nav id="navbar" class="navbar">
+
+          </li>
+
+      </nav><!-- .navbar -->
+
+    </div>
+  </header><!-- End Header -->
+
+    <section class="container" style="width: 50%">
+      <header>VOTE</header>
+{#      <form action="#" class="form">#}
+          <form method="post" class="form" enctype="multipart/form-data">
+          {% csrf_token %}
+{#        <div class="input-box address">#}
+{#          <label>Candidate</label>#}
+          <div class="input-box">
+            <label>Candidate name</label>
+            <input type="tel" value="{{ b.student.name }}" required pattern="[0-9]{10}" minlength="10" maxlength="10" readonly/>
+          </div>
+             <div class="input-box">
+            <label>Voting Position</label>
+            <input type="tel" value="{{ b.position }}" required pattern="[0-9]{10}" minlength="10" maxlength="10" readonly/>
+          </div>
+{#          </div>#}
+{#          </div>#}
+{#            <label>candidate</label>#}
+{#             <div class="column">#}
+{#            <div class="select-box">#}
+{#              <select name="nn" required>#}
+{#              <option>Select</option>#}
+{#                  {% for i in b %}#}
+{#                       <option value="{{ i.request_id }}">{{ i.position }}</option>#}
+{#                       {% endfor %}#}
+{#              </select>#}
+{#            </div>#}
+{#            </div>#}
+
+              <button><input type="submit" name="btn" value="submit" style="border: none;background: rgb(130, 106, 251);color: white;"></button>
+      </form>
+    </section>
+  </body>
+</html>
+

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<center><h1>OTP</h1>
+    <table>
+        <form method="post">
+            {% csrf_token %}
+            <th><input type="text" name="otp"></th>
+            <th><input type="submit" value="add"></th>
+            <p style="color: red">Enter your otp within 5 min</p>
+        </form>
+    </table>
+</center>
+</body>
+</html>

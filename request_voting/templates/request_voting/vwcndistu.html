@@ -1,0 +1,105 @@
+{#<!DOCTYPE html>#}
+{#<html>#}
+{#<head>#}
+{#	<title>view request status</title>#}
+{#</head>#}
+{#<body>#}
+{#<center>#}
+{#	<h1>view request status</h1>#}
+{#	<table border="2">#}
+{#		<tr>#}
+{#			<th>student name</th>#}
+{#			<th>position</th>#}
+{#			<th>status</th>#}
+{#			#}
+{#		</tr>#}
+{#        {% for i in s %}#}
+{#		<tr>#}
+{#			<td>{{ i.student.name }}</td>#}
+{#			<td>{{ i.position }}</td>#}
+{#			<td>{{ i.status }}</td>#}
+{#			#}
+{#		</tr>#}
+{#        {% endfor %}#}
+{#	</table>#}
+{#</center>#}
+{#</body>#}
+{#</html>#}
+
+<!doctype html>
+<html lang="en">
+  <head>
+  	<title>Table 09</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,700' rel='stylesheet' type='text/css'>
+
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+	<link rel="stylesheet" href="/static/assets/css/table_style.css">
+      <link href="/static/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="/static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/static/assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="/static/assets/css/style.css" rel="stylesheet">
+
+
+	</head>
+	<body>
+    <header id="header" class="fixed-top header-transparent" style="background-color: GREY" >
+
+      </div>
+
+      <nav id="navbar" class="navbar">
+        <ul>
+          <li><a class="nav-link scrollto active" href="/temp/student/">HOME</a></li>
+
+           <nav id="navbar" class="navbar">
+
+            </ul>
+
+      </nav><!-- .navbar -->
+        </div>
+  </header><!-- End Header -->
+	<section class="ftco-section" id="">
+		<div class="container">
+			<div class="row justify-content-center">
+				<div class="col-md-6 text-center mb-5">
+					<h2 class="heading-section">VIEW CANDIDATES</h2>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-12">
+					<div class="table-wrap">
+						<table class="table table-striped">
+						  <thead>
+						    <tr>
+						      <th>Student Name</th>
+                                <th>Class</th>
+                                <th>Department</th>
+						      <th>Position</th>
+{#						      <th>Status</th>#}
+						    </tr>
+						  </thead>
+						  <tbody>
+                          {% for i in s %}
+						    <tr>
+						      <th scope="row">{{ i.student.name }}</th>
+                                <th>{{ i.student.class_field }}</th>
+                                <th>{{ i.student.departmentl }}</th>
+						      <td>{{ i.position }}</td>
+{#						      <td>{{ i.status }}</td>#}
+						    </tr>
+                          {% endfor %}
+						  </tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>

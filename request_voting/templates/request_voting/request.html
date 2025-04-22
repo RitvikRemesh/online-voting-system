@@ -1,0 +1,128 @@
+{#{% extends 'temp/main student.html' %}#}
+{#{% block base %}#}
+{#<!DOCTYPE html>#}
+{#<html>#}
+{#<head>#}
+{#	<title>request</title>#}
+{#</head>#}
+{#<body>#}
+{#<center>#}
+{#	<h1>REQUEST</h1>#}
+{#	<form method="post">#}
+{#        {% csrf_token %}#}
+{#		<table>#}
+{#			<tr>#}
+{#				<td>position</td>#}
+{#     	     	<td><select name="position">#}
+{#     			<option>----SELECT----</option>#}
+{#     			<option value="CS rep">class rep</option>#}
+{#     			<option value="commerece rep">commerce rep</option>#}
+{#     			<option value="MCJ">MCJ rep</option>#}
+{#     			<option value="economics rep">economics rep</option>#}
+{#     			<option value="management rep">management rep</option>#}
+{#     			<option value="english rep">english rep</option>#}
+{#     		    <option value="finearts">finearts</option>#}
+{#     		    <option value="join secretary">join secretary</option>#}
+{#     		    <option value="general caption">general caption</option>#}
+{#     		    <option value="magazine editor">magazine editor</option>#}
+{#     		    <option value="UUC">UUC</option>#}
+{#     		    <option value="general secretary">general secretary</option>#}
+{#     		    <option value="vice chairman">vice chairman</option>#}
+{#     		    <option value="chairman">chairman</option>#}
+{#     		</select></td>#}
+{#			</tr>#}
+{#			<tr>#}
+{#				<td></td>#}
+{#				<td><input type="submit" name="btn" value="REQUEST"></td>#}
+{#			</tr>#}
+{#		</table>#}
+{#	</form>#}
+{#</center>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+
+
+<!DOCTYPE html>
+<!---Coding By CodingLab | www.codinglabweb.com--->
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Registration Form in HTML CSS</title>
+    <!---Custom CSS File--->
+    <link rel="stylesheet" href="/static/assets/css/from_style.css" />
+        <!-- Vendor CSS Files -->
+  <link href="/static/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="/static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/static/assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="/static/assets/css/style.css" rel="stylesheet">
+
+  </head>
+  <body>
+    <header id="header" class="fixed-top header-transparent">
+
+      </div>
+
+      <nav id="navbar" class="navbar">
+        <ul>
+          <li><a class="nav-link scrollto active" href="/temp/student/">HOME</a></li>
+        </ul>
+          <nav id="navbar" class="navbar">
+
+          </li>
+
+      </nav><!-- .navbar -->
+
+    </div>
+  </header><!-- End Header -->
+    <section class="container" style="width:60%">
+      <header>REQUEST</header>
+{#      <form action="#" class="form">#}
+          <form method="post" class="form" enctype="multipart/form-data">
+          {% csrf_token %}
+        <div class="input-box address">
+          <label>position</label>
+          <div class="column">
+            <div class="select-box">
+              <select name="position" required>
+                  <option>Select</option>
+                   <option value="first year UG rep">First year UG rep</option>
+                  <option value="second year UG rep">Second year UG rep</option>
+                  <option value="third year UG rep">Third year UG rep</option>
+                  <option value="first year PG rep">First year PG rep</option>
+                  <option value="second year PG rep">Second year PG rep</option>
+                  <option value="CS rep">Computer Science rep</option>
+     			<option value="commerece rep">Commerce rep</option>
+     			<option value="MCJ">MCJ rep</option>
+     			<option value="economics rep">Economics rep</option>
+     			<option value="management rep">Management rep</option>
+     			<option value="english rep">English rep</option>
+     		    <option value="finearts">Finearts</option>
+     		    <option value="join secretary">Join secretary</option>
+     		    <option value="general caption">General caption</option>
+     		    <option value="magazine editor">Magazine editor</option>
+     		    <option value="UUC">UUC</option>
+     		    <option value="general secretary">General secretary</option>
+     		    <option value="vice chairman">Vice chairman</option>
+     		    <option value="chairman">Chairman</option>
+              </select>
+            </div>
+          </div>
+
+              <button><input type="submit" name="btn" value="submit" style="border: none;background: rgb(130, 106, 251);color: white;"></button>
+            <br>
+            <label>{{ msg }}</label>
+
+        </div>
+      </form>
+    </section>
+  </body>
+</html>

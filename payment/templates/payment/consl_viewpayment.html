@@ -1,0 +1,40 @@
+{% extends 'temp/userbase.html' %}
+{% block base%}
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+</head>
+<body>
+
+	<center><h2 style="color: black;">Consultant view payment</h2>
+		<table border="1" class="table table-bordered table-striped">
+
+			<tr style="color: black;">
+				<td>user id</td>
+				<td>location</td>
+				<td>cvv</td>
+				<td>date</td>
+				<td>time</td>
+				<td>Card holder name</td>
+			</tr>
+			{% for i in x %}
+			<tr style="color: black;">
+				<td>{{ i.user_id }}</td>
+				<td>{{ i.location }}</td>
+				<td>{{ i.cvv }}</td>
+				<td>{{ i.date }}</td>
+				<td>{{ i.time }}</td>
+				<td>{{ i.cardholder_name  }}</td>
+
+			</tr>
+			{% endfor %}
+
+
+
+
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,144 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>Position Result</title>#}
+{#</head>#}
+{#<body>#}
+{#    <h1>Position Result</h1>#}
+{##}
+{#    <table border="1">#}
+{#        <tr>#}
+{#            <th>Position</th>#}
+{#            <th>Total Votes</th>#}
+{#            <th>Percentage</th>#}
+{#        </tr>#}
+{##}
+{#        {% for position_result in position_results %}#}
+{#        <tr>#}
+{#            <td>{{ position_result.vpost }}</td>#}
+{#            <td>{{ position_result.total_votes }}</td>#}
+{#            <td>{{ position_result.percentage }}%</td>#}
+{#        </tr>#}
+{#        {% endfor %}#}
+{#    </table>#}
+{##}
+{#    <p>Total Votes Cast: {{ total_votes_cast }}</p>#}
+{#</body>#}
+{#</html>#}
+
+{#{% extends 'temp/main student.html' %}#}
+{#{% block base %}#}
+
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Category Percentage</title>#}
+{#    <!-- Add any CSS stylesheets or meta tags here -->#}
+{#</head>#}
+{#<body>#}
+{#<div>#}
+{#        <header id="header" class="fixed-top header-transparent">#}
+{##}
+{#      <nav id="navbar" class="navbar">#}
+{#        <ul>#}
+{#          <li><a class="nav-link scrollto active" href="/temp/student/">HOME</a></li>#}
+{#        </ul>#}
+{#          <nav id="navbar" class="navbar">#}
+{##}
+{#          </li>#}
+{##}
+{#      </nav>#}
+{#      </nav>#}
+{#</div>#}
+{#    <h1>Voting Percentage</h1>#}
+{##}
+{#    <!-- Display the pie chart -->#}
+{#    <div>#}
+{#        <h2>Pie Chart</h2>#}
+{#        <img src="data:image/png;base64,{{ graphic }}" alt="Pie Chart">#}
+{##}
+{#    </div>#}
+{##}
+{#    <!-- Display other information -->#}
+{#    <div>#}
+{#        <h2>Results of each position</h2>#}
+{#        <ul>#}
+{#            {% for result in position_results %}#}
+{#                <li>{{ result.vpost }} - Total Votes: {{ result.total_votes }}</li>#}
+{#            {% endfor %}#}
+{#        </ul>#}
+{#    </div>#}
+{##}
+{#    <div>#}
+{#        <h2>Total Votes :{{ total_votes_cast }}</h2>#}
+{#        <p>Total votes :{{ total_votes_cast }}</p>#}
+{#    </div>#}
+{##}
+{#    <!-- Add any additional content here -->#}
+{##}
+{#    <!-- Add any JavaScript scripts or external libraries here -->#}
+{#</center>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+
+{##}
+{% extends 'temp/main student.html' %}
+{% block base1 %}
+
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{##}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Voting Percentage</title>#}
+{#</head>#}
+
+<body>
+{#    <header>#}
+{#        <nav id="navbar" class="navbar">#}
+{#            <ul>#}
+{#                <li><a href="/temp/student/">HOME</a></li>#}
+{#            </ul>#}
+{#        </nav>#}
+{#    </header>#}
+
+    <h1 style="padding-top: 90px;">Voting Percentage</h1>
+
+    <!-- Display the pie chart -->
+    <div>
+        {% for foo in graphic %}
+            <img src="data:image/png;base64,{{ foo }}" alt="Pie Chart">
+        {% endfor %}
+
+
+    </div>
+
+    <!-- Display other information -->
+{#    <div>#}
+{#        <h2>Results of each position</h2>#}
+{#        <ul>#}
+{#            {% for result in position_results %}#}
+{#                <li>{{ result.vpost }} - Total Votes: {{ result.total_votes }}</li>#}
+{#            {% endfor %}#}
+{#        </ul>#}
+{#    </div>#}
+{##}
+{#    <div>#}
+{#        <h2>Total Votes: {{ total_votes_cast }}</h2>#}
+{#    </div>#}
+
+    <!-- Add any additional content here -->
+
+    <!-- Add any JavaScript scripts or external libraries here -->
+
+</body>
+
+{#</html>#}
+{% endblock %}
+

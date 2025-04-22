@@ -1,0 +1,193 @@
+{#{% extends 'temp/main admin.html' %}#}
+{#{% block base %}#}
+{#<!DOCTYPE html>#}
+{#<html>#}
+{#<head>#}
+{#	<title>manage candidate </title>#}
+{#</head>#}
+{#<body>#}
+{#<center>#}
+{#	<h1>view candidate</h1>#}
+{#	<table border="2">#}
+{#		<tr>#}
+{#			<th>name</th>#}
+{#			<th>date of birth</th>#}
+{#			<th>gender</th>#}
+{#			<th>department</th>#}
+{#			<th>class</th>#}
+{#			<th>year</th>#}
+{#		</tr>#}
+{#        {% for i in s %}#}
+{#		<tr>#}
+{#			<td>{{ i.name }}</td>#}
+{#			<td>{{ i.dob }}</td>#}
+{#			<td>{{ i.gender }}</td>#}
+{#			<td>{{ i.departmentl }}</td>#}
+{#			<td>{{ i.class_field }}</td>#}
+{#			<td>{{ i.year }}</td>#}
+{#			<td><a href="">request</a></td>#}
+{#		</tr>#}
+{#        {% endfor %}#}
+{#	</table>#}
+{#</center>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+<!doctype html>
+<html lang="en">
+  <head>
+  	<title>Table 09</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,700' rel='stylesheet' type='text/css'>
+
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+	<link rel="stylesheet" href="/static/assets/css/table_style.css">
+       <link href="/static/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="/static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/static/assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="/static/assets/css/style.css" rel="stylesheet">
+
+	</head>
+	<body>
+     <header id="header" class="fixed-top header-transparent" style="background-color: grey">
+    <div class="container d-flex align-items-center justify-content-between position-relative">
+
+     <!--  <div class="logo">
+        <h1 class="text-light"><a href="index.html"><span>ONLINE VOTING SYSTEM</span></a></h1> -->
+        <!-- Uncomment below if you prefer to use an image logo -->
+        <!-- <a href="index.html"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>-->
+      </div>
+
+      <nav id="navbar" class="navbar">
+        <ul>
+          <li><a class="nav-link scrollto active" href="/temp/admin/">HOME</a></li>
+{#          <li><a class="nav-link scrollto" href="#about">ABOUT</a></li>#}
+{##}
+{#          <li><a class="nav-link scrollto" href="/student/student/">REGISTER STUDENT</a></li>#}
+{#          <li><a class="nav-link scrollto" href="/rules/rules/">ADD RULES</a></li>#}
+{#          <li><a class="nav-link scrollto" href="schedule/schedule/">SCHEDULE ELECTION</a></li>#}
+{#          <li><a class="nav-link scrollto" href="result/results/">ADD VOTING RESULT</a></li>#}
+         <!--  <li><a class="nav-link scrollto" href="#services">LOGOUT</a></li> -->
+          <!-- <li><a class="nav-link scrollto" href="#portfolio">Portfolio</a></li> -->
+         <!--  <li><a class="nav-link scrollto" href="#team">Team</a></li> -->
+{#         <li class="dropdown"><a href="#"><span>VIEW</span> <i class="bi bi-chevron-down"></i></a>#}
+{#            <ul>#}
+{#              <li><a href="payment/payment_view/">View Payment</a></li>#}
+{#               <li><a href="#">Voting Percentage</a></li>#}
+{#                <li><a href="student/stviewwww/">View Student</a></li>#}
+{#               <li><a href="complaint_and_replay/view/">View Complaint and Reply</a></li>#}
+{#                <li><a href="feedback/view/">View Feedback</a></li>#}
+{#                <li><a href="/vote/view%20voting%20result/">View Vote</a></li>#}
+                </ul>
+          </li>
+{#          <li class="dropdown"><a href="#"><span>MANAGE</span> <i class="bi bi-chevron-down"></i></a>#}
+{#            <ul>#}
+             <!--  <li><a href="#">student</a></li> -->
+             <!--  <li class="dropdown"><a href="#"><span>Deep Drop Down</span> <i class="bi bi-chevron-right"></i></a> -->
+              <!--   <ul>
+                  <li><a href="#">candidate request</a></li>
+                  <li><a href="#">student</a></li>
+                  <li><a href="#">candidate</a></li> -->
+                 <!--  <li><a href="#">request</a></li> -->
+                 <!--  <li><a href="#">schedule election</a></li> -->
+             <!--    </ul> -->
+{#              </li>#}
+{#              <li><a href="request_voting/mng%20request/">Candidate Request</a></li>#}
+{#              <li><a href="student/mng%20student/">Student</a></li>#}
+{#              <li><a href="student/mng_candidate/"/>Candidate</a></li>#}
+{#            </ul>#}
+{#          </li>#}
+           <nav id="navbar" class="navbar">
+{#        <ul>#}
+{#           <li><a class="nav-link scrollto" href="/temp/home/">LOGOUT</a></li>#}
+          <!-- <li class="dropdown megamenu"><a href="#"><span>Mega Menu</span> <i class="bi bi-chevron-down"></i></a>
+            <ul> -->
+             <!--  <li>
+                <strong>Column 1</strong>
+                <a href="#">Column 1 link 1</a>
+                <a href="#">Column 1 link 2</a>
+                <a href="#">Column 1 link 3</a>
+              </li>
+              <li>
+                <strong>Column 2</strong>
+                <a href="#">Column 2 link 1</a>
+                <a href="#">Column 2 link 2</a>
+                <a href="#">Column 3 link 3</a>
+              </li>
+              <li>
+                <strong>Column 3</strong>
+                <a href="#">Column 3 link 1</a>
+                <a href="#">Column 3 link 2</a>
+                <a href="#">Column 3 link 3</a>
+              </li>
+              <li>
+                <strong>Column 4</strong>
+                <a href="#">Column 4 link 1</a>
+                <a href="#">Column 4 link 2</a>
+                <a href="#">Column 4 link 3</a>
+              </li>
+              <li>
+                <strong>Column 5</strong>
+                <a href="#">Column 5 link 1</a>
+                <a href="#">Column 5 link 2</a>
+                <a href="#">Column 5 link 3</a>
+              </li> -->
+{#            </ul>#}
+        <!--   </li>
+          <li><a class="nav-link scrollto" href="#contact">Contact</a></li>
+        </ul> -->
+       <!--  <i class="bi bi-list mobile-nav-toggle"></i> -->
+      </nav><!-- .navbar -->
+
+    </div>
+  </header><!-- End Header -->
+
+	<section class="ftco-section" id="">
+		<div class="container">
+			<div class="row justify-content-center">
+				<div class="col-md-6 text-center mb-5">
+					<h2 class="heading-section">VIEW CANDIDATE</h2>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-12">
+					<div class="table-wrap">
+						<table class="table table-striped">
+						  <thead>
+						    <tr>
+						      <th>Name</th>
+						      <th>Date Of Birth</th>
+						      <th>Gender</th>
+                                <th>Department</th>
+                                <th>Class</th>
+                                <th>Year</th>
+						    </tr>
+						  </thead>
+						  <tbody>
+                          {% for i in s %}
+						    <tr>
+						      <th scope="row">{{ i.name}}</th>
+						      <td>{{ i.dob }}</td>
+                                <td>{{ i.gender }}</td>
+                                <td>{{ i.departmentl }}</td>
+                                <td>{{ i.class_field }}</td>
+                                <td>{{ i.year }}</td>
+{#						      <td><a href="#" class="btn btn-success">Request</a></td>#}
+						    </tr>
+                          {% endfor %}
+						  </tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
