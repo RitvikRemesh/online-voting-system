@@ -1,13 +1,13 @@
-from django.conf.urls import url
+from django.urls import path
 from student import views
 
 urlpatterns = [
-    url('mng_candidate/', views.manage_candidate),
-    url('mng student/',views.manage_student),
-    url('student/', views.post_student),
-    url('stviewwww/', views.view_student),
-    url('stdeww/',views.vview_student),
-    url('update/(?P<idd>\w+)',views.update)
+    path('mng_candidate/', views.manage_candidate),
+    path('mng student/',views.manage_student),
+    path('student/', views.post_student),
+    path('stviewwww/', views.view_student),
+    path('stdeww/',views.vview_student),
+    path('update/<int:idd>',views.update)
 
 
 ]

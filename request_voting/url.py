@@ -1,18 +1,18 @@
-from django.conf.urls import url
+from django.urls import path
 from request_voting import views
 
 urlpatterns = [
-    url('mng request/', views.manage_req),
-    url('request/', views.post_request),
-    url('view/',views.view_request_status),
-    url('approve/(?P<idd>\w+)',views.approve),
-    url('reject/(?P<idd>\w+)',views.reject),
-    url('pay/(?P<idd>\w+)',views.post_payment),
-    url('position/',views.vpos),
-    url('cdv/(?P<idd>\w+)',views.vcand),
+    path('mng request/', views.manage_req),
+    path('request/', views.post_request),
+    path('view/',views.view_request_status),
+    path('approve/<int:idd>',views.approve),
+    path('reject/<int:idd>',views.reject),
+    path('pay/<int:idd>',views.post_payment),
+    path('position/',views.vpos),
+    path('cdv/<int:idd>',views.vcand),
 
-    url('aa/',views.vw),
-    url('uu/',views.uu),
+    path('aa/',views.vw),
+    path('uu/',views.uu),
 
 
 

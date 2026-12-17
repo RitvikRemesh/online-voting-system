@@ -1,9 +1,9 @@
-from django.conf.urls import url
+from django.urls import path
 from rules import views
 
 urlpatterns = [
-    url('rules/', views.post_rules),
-    url('rule_view/',views.view_rules)
+    path('rules/', views.post_rules),
+    path('rule_view/',views.view_rules)
 
 
 ]

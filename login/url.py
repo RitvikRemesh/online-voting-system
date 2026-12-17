@@ -1,8 +1,8 @@
-from django.conf.urls import url
+from django.urls import path
 from login import views
 
 urlpatterns = [
-    url('login/', views.login),
-    url('otp/',views.generate)
+    path('login/', views.login),
+    path('otp/',views.generate)
 
 ]

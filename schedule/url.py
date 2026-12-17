@@ -1,9 +1,9 @@
-from django.conf.urls import url
+from django.urls import path
 from schedule import views
 
 urlpatterns = [
-    url('schedule/', views.post_schedule),
-    url('view/',views.view_schedule),
+    path('schedule/', views.post_schedule),
+    path('view/',views.view_schedule),
 
 
 

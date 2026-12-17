@@ -1,9 +1,9 @@
-from django.conf.urls import url
+from django.urls import path
 from payment import views
 
 urlpatterns = [
-    url('payment/', views.post_payment),
-    url('payment_view/', views.view_payment),
+    path('payment/', views.post_payment),
+    path('payment_view/', views.view_payment),
 
 
 ]

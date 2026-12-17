@@ -1,11 +1,11 @@
-from django.conf.urls import url
+from django.urls import path
 from temp import views
 
 urlpatterns=[
-    url('admin/',views.admin),
-    url('home/',views.home),
-    url('student/',views.student),
-    url('main/',views.main_home),
-    url('ms/',views.main_student),
-    url('am/',views.main_admin)
+    path('admin/',views.admin),
+    path('home/',views.home),
+    path('student/',views.student),
+    path('main/',views.main_home),
+    path('ms/',views.main_student),
+    path('am/',views.main_admin)
 ]

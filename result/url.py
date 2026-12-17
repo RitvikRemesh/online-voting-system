@@ -1,9 +1,9 @@
-from django.conf.urls import url
+from django.urls import path
 from result import views
 
 urlpatterns = [
-    url('results/',views.post_result),
-    url('view/',views.view_result),
+    path('results/',views.post_result),
+    path('view/',views.view_result),
 
 
 

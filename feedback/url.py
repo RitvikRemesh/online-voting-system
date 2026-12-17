@@ -1,10 +1,10 @@
-from django.conf.urls import url
+from django.urls import path
 from feedback import views
 
 
 urlpatterns=[
-    url('feedback/', views.post_feedback),
-    url('view/',views.view_feedback),
+    path('feedback/', views.post_feedback),
+    path('view/',views.view_feedback),
 
 
 ]
