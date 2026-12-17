@@ -110,8 +110,8 @@
                                 <td>{{ i.time_of_submission }}</td>
                                 <td>{{ i.payment_status }}</td>
                              {% if i.status == 'pending' %}
-                                  <td><a href="/request_voting/ approve/{{ i.request_id }}" class="btn btn-success">Approve</a></td>
-                                 <td><a href="/request_voting/ reject/{{ i.request_id }}" class="btn btn-success">Reject</a></td>
+                                  <td><form method="post" action="/request_voting/approve/{{ i.pk }}">{% csrf_token %}<button class="btn btn-success">Approve</button></form></td>
+                                 <td><form method="post" action="/request_voting/reject/{{ i.pk }}">{% csrf_token %}<button class="btn btn-success">Reject</button></form></td>
                             {% endif %}
 						    </tr>
                           {% endfor %}

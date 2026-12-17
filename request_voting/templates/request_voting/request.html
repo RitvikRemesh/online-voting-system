@@ -13,23 +13,10 @@
 {#		<table>#}
 {#			<tr>#}
 {#				<td>position</td>#}
-{#     	     	<td><select name="position">#}
-{#     			<option>----SELECT----</option>#}
-{#     			<option value="CS rep">class rep</option>#}
-{#     			<option value="commerece rep">commerce rep</option>#}
-{#     			<option value="MCJ">MCJ rep</option>#}
-{#     			<option value="economics rep">economics rep</option>#}
-{#     			<option value="management rep">management rep</option>#}
-{#     			<option value="english rep">english rep</option>#}
-{#     		    <option value="finearts">finearts</option>#}
-{#     		    <option value="join secretary">join secretary</option>#}
-{#     		    <option value="general caption">general caption</option>#}
-{#     		    <option value="magazine editor">magazine editor</option>#}
-{#     		    <option value="UUC">UUC</option>#}
-{#     		    <option value="general secretary">general secretary</option>#}
-{#     		    <option value="vice chairman">vice chairman</option>#}
-{#     		    <option value="chairman">chairman</option>#}
-{#     		</select></td>#}
+{#     	     	<td><select name="position" required>
+                  <option value="">Select</option>
+                  {% for position in positions %}<option>{{ position }}</option>{% endfor %}
+              </select></td>#}
 {#			</tr>#}
 {#			<tr>#}
 {#				<td></td>#}
@@ -93,26 +80,8 @@
           <div class="column">
             <div class="select-box">
               <select name="position" required>
-                  <option>Select</option>
-                   <option value="first year UG rep">First year UG rep</option>
-                  <option value="second year UG rep">Second year UG rep</option>
-                  <option value="third year UG rep">Third year UG rep</option>
-                  <option value="first year PG rep">First year PG rep</option>
-                  <option value="second year PG rep">Second year PG rep</option>
-                  <option value="CS rep">Computer Science rep</option>
-     			<option value="commerece rep">Commerce rep</option>
-     			<option value="MCJ">MCJ rep</option>
-     			<option value="economics rep">Economics rep</option>
-     			<option value="management rep">Management rep</option>
-     			<option value="english rep">English rep</option>
-     		    <option value="finearts">Finearts</option>
-     		    <option value="join secretary">Join secretary</option>
-     		    <option value="general caption">General caption</option>
-     		    <option value="magazine editor">Magazine editor</option>
-     		    <option value="UUC">UUC</option>
-     		    <option value="general secretary">General secretary</option>
-     		    <option value="vice chairman">Vice chairman</option>
-     		    <option value="chairman">Chairman</option>
+                  <option value="">Select</option>
+                  {% for position in positions %}<option>{{ position }}</option>{% endfor %}
               </select>
             </div>
           </div>

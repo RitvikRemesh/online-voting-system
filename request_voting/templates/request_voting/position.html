@@ -56,42 +56,10 @@
 						    </tr>
 						  </thead>
 						  <tbody>
-                          {% if st == 'Computer Science' %}
-                                <tr><td><a href="/request_voting/cdv/0">Computer science rep</a></td></tr>
-                          {% elif st == 'Commerce' %}
-                                <tr><td><a href="/request_voting/cdv/1">commerece rep</a></td></tr>
-                          {% elif st == 'Mass Communication ANd Journalism' %}
-                                <tr><td><a href="/request_voting/cdv/2">MCJ</a></td></tr>
-                          {% elif st == 'Economics' %}
-                                <tr><td><a href="/request_voting/cdv/3">economics rep</a></td></tr>
-                          {% elif st == 'Management' %}
-                                <tr><td><a href="/request_voting/cdv/4">management rep</a></td></tr>
-                          {% elif st == 'English' %}
-                                <tr><td><a href="/request_voting/cdv/5">english rep</a></td></tr>
-                          {% endif %}
-                          {% if st == 'UG 1st Year' %}
-                          <tr> <td><a href="/request_voting/cdv/6">first year ug rep</a> </td></tr>
-                          {% elif st == 'UG 2nd Year'%}
-                          <tr> <td><a href="/request_voting/cdv/7">second year ug rep</a> </td></tr>
-                          {% elif st == 'UG 3rd Year' %}
-                          <tr> <td><a href="/request_voting/cdv/8">third year ug rep</a> </td></tr>
-                          {% elif st == 'PG 1st Year' %}
-                          <tr> <td><a href="/request_voting/cdv/9">first year pg rep</a> </td></tr>
-                          {% elif st == 'PG 2nd Year' %}
-                          <tr> <td><a href="/request_voting/cdv/10">second year pg rep</a> </td></tr>
-                          {% endif %}
-                          <tr><td><a href="/request_voting/cdv/11">finearts</a></td></tr>
-                           <tr><td><a href="/request_voting/cdv/12">join secretary</a></td></tr>
-                           <tr><td><a href="/request_voting/cdv/13">general caption</a></td></tr>
-                           <tr><td><a href="/request_voting/cdv/14">magazine editor</a></td></tr>
-                          <tr><td><a href="/request_voting/cdv/15">UUC</a></td></tr>
-                          <tr><td><a href="/request_voting/cdv/16">general secretary</a></td></tr>
-                          <tr><td><a href="/request_voting/cdv/17">vice chairman</a></td></tr>
-                          <tr><td><a href="/request_voting/cdv/18">chairman</a></td></tr>
-{#                          <tr><td><a href="/request_voting/cdv/14">chairman</a></td></tr>#}
-
-
-						  </tbody>
+                    {% for id, position in positions.items %}
+                    <tr><td><a href="/request_voting/cdv/{{ id }}">{{ position }}</a></td></tr>
+                    {% endfor %}
+                    </tbody>
 						</table>
 					</div>
 				</div>
