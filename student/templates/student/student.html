@@ -15,7 +15,8 @@
 {#	<center>#}
 {#     <h1><font color="black"> student</font></h1>#}
 {#     <form method="post">#}
-{#         {% csrf_token %}#}
+{#         {% csrf_token %}
+          <label>Initial password<input type="password" autocomplete="new-password" name="password" minlength="8" required></label>#}
 {#     	<table>#}
 {#            <tr>#}
 {#                <td><font size="5"> Name</font></td>#}
@@ -105,6 +106,7 @@
 {#      <form action="#" class="form">#}
           <form method="post" class="form" enctype="multipart/form-data">
           {% csrf_token %}
+          <label>Initial password<input type="password" autocomplete="new-password" name="password" minlength="8" required></label>
         <div class="input-box">
           <label> Name</label>
           <input type="text" name="txt" placeholder="Enter Full Name" required />
@@ -123,15 +125,15 @@
           <h3>Gender</h3>
           <div class="gender-option">
             <div class="gender">
-              <input type="radio" id="check-male" name="gender" value="male" checked />
+              <input type="radio" id="check-male" name="gender" value="male" required />
               <label for="check-male">male</label>
             </div>
             <div class="gender">
-              <input type="radio" id="check-female" name="gender" value="female" checked/>
+              <input type="radio" id="check-female" name="gender" value="female" required/>
               <label for="check-female">Female</label>
             </div>
             <div class="gender">
-              <input type="radio" id="check-other" name="gender" value="others" checked/>
+              <input type="radio" id="check-other" name="gender" value="others" required/>
               <label for="check-others">Others</label>
             </div>
           </div>

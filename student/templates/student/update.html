@@ -7,7 +7,8 @@
 {#	<center>#}
 {#     <h1>student</h1>#}
 {#     <form method="post">#}
-{#         {% csrf_token %}#}
+{#         {% csrf_token %}
+          <label>New password (leave blank to keep)<input type="password" autocomplete="new-password" name="password" minlength="8" ></label>#}
 {#     	<table><tr>#}
 {#     		<td>name</td>#}
 {#     		<td><input type="text" name="txt" value="{{ s.name }}"></td>#}
@@ -25,38 +26,38 @@
 {#     		<td>Department</td>#}
 {#     		<td><select name="dept" >#}
 {#     			<option>----SELECT----</option>#}
-{#     			<option value="science">BCA</option>#}
-{#     			<option value="commerce">commerce</option>#}
-{#     			<option value="MCJ">MCJ</option>#}
-{#     			<option value="economics">economics</option>#}
-{#     			<option value="management">management</option>#}
-{#     			<option value="english">english</option>#}
+{#     			<option value="science" {% if "science" == s.departmentl or "science" == s.year or "science" == s.class_field %}selected{% endif %}>BCA</option>#}
+{#     			<option value="commerce" {% if "commerce" == s.departmentl or "commerce" == s.year or "commerce" == s.class_field %}selected{% endif %}>commerce</option>#}
+{#     			<option value="MCJ" {% if "MCJ" == s.departmentl or "MCJ" == s.year or "MCJ" == s.class_field %}selected{% endif %}>MCJ</option>#}
+{#     			<option value="economics" {% if "economics" == s.departmentl or "economics" == s.year or "economics" == s.class_field %}selected{% endif %}>economics</option>#}
+{#     			<option value="management" {% if "management" == s.departmentl or "management" == s.year or "management" == s.class_field %}selected{% endif %}>management</option>#}
+{#     			<option value="english" {% if "english" == s.departmentl or "english" == s.year or "english" == s.class_field %}selected{% endif %}>english</option>#}
 {#     		</select></td>#}
 {#     	</tr>#}
 {#     	<tr>#}
 {#     		<td>class</td>#}
 {#     		<td><select name="class">#}
 {#     			<option>----SELECT----</option>#}
-{#     			<option value="BCA">BCA</option>#}
-{#     			<option value="CS">CS</option>#}
-{#     			<option value="maths">maths</option>#}
-{#     			<option value="english">english</option>#}
-{#     			<option value="economics">economics</option>#}
-{#     			<option value="MCJ">MCJ</option>#}
-{#     			<option value="BBA">BBA</option>#}
-{#     			<option value="Bcom CA">Bcom CA</option>#}
-{#     			<option value="Bcom finance">Bcom finance</option>#}
+{#     			<option value="BCA" {% if "BCA" == s.departmentl or "BCA" == s.year or "BCA" == s.class_field %}selected{% endif %}>BCA</option>#}
+{#     			<option value="CS" {% if "CS" == s.departmentl or "CS" == s.year or "CS" == s.class_field %}selected{% endif %}>CS</option>#}
+{#     			<option value="maths" {% if "maths" == s.departmentl or "maths" == s.year or "maths" == s.class_field %}selected{% endif %}>maths</option>#}
+{#     			<option value="english" {% if "english" == s.departmentl or "english" == s.year or "english" == s.class_field %}selected{% endif %}>english</option>#}
+{#     			<option value="economics" {% if "economics" == s.departmentl or "economics" == s.year or "economics" == s.class_field %}selected{% endif %}>economics</option>#}
+{#     			<option value="MCJ" {% if "MCJ" == s.departmentl or "MCJ" == s.year or "MCJ" == s.class_field %}selected{% endif %}>MCJ</option>#}
+{#     			<option value="BBA" {% if "BBA" == s.departmentl or "BBA" == s.year or "BBA" == s.class_field %}selected{% endif %}>BBA</option>#}
+{#     			<option value="Bcom CA" {% if "Bcom CA" == s.departmentl or "Bcom CA" == s.year or "Bcom CA" == s.class_field %}selected{% endif %}>Bcom CA</option>#}
+{#     			<option value="Bcom finance" {% if "Bcom finance" == s.departmentl or "Bcom finance" == s.year or "Bcom finance" == s.class_field %}selected{% endif %}>Bcom finance</option>#}
 {#     		</select></td>#}
 {#     	</tr>#}
 {#     	<tr>#}
 {#     		<td>year</td>#}
 {#     		<td><select name="year">#}
 {#     			<option>----SELECT----</option>#}
-{#     			<option value="UG 1st year">UG 1st year</option>#}
-{#     			<option value="UG 2nd year">UG 2st year</option>#}
-{#     			<option value="UG 3rd year">UG 3rd year</option>#}
-{#     			<option value="PG 1st year">PG 1st year</option>#}
-{#     			<option value="PG 2nd year">PG 2nd year</option>#}
+{#     			<option value="UG 1st year" {% if "UG 1st year" == s.departmentl or "UG 1st year" == s.year or "UG 1st year" == s.class_field %}selected{% endif %}>UG 1st year</option>#}
+{#     			<option value="UG 2nd year" {% if "UG 2nd year" == s.departmentl or "UG 2nd year" == s.year or "UG 2nd year" == s.class_field %}selected{% endif %}>UG 2st year</option>#}
+{#     			<option value="UG 3rd year" {% if "UG 3rd year" == s.departmentl or "UG 3rd year" == s.year or "UG 3rd year" == s.class_field %}selected{% endif %}>UG 3rd year</option>#}
+{#     			<option value="PG 1st year" {% if "PG 1st year" == s.departmentl or "PG 1st year" == s.year or "PG 1st year" == s.class_field %}selected{% endif %}>PG 1st year</option>#}
+{#     			<option value="PG 2nd year" {% if "PG 2nd year" == s.departmentl or "PG 2nd year" == s.year or "PG 2nd year" == s.class_field %}selected{% endif %}>PG 2nd year</option>#}
 {#     		</select></td>#}
 {##}
 {##}
@@ -89,6 +90,7 @@
 {#      <form action="#" class="form">#}
           <form method="post" class="form" enctype="multipart/form-data">
           {% csrf_token %}
+          <label>New password (leave blank to keep)<input type="password" autocomplete="new-password" name="password" minlength="8" ></label>
         <div class="input-box">
           <label> Name</label>
           <input type="text" name="txt" value="{{ s.name }}" placeholder="Enter Full Name" required />
@@ -107,15 +109,15 @@
           <h3>Gender</h3>
           <div class="gender-option">
             <div class="gender">
-              <input type="radio" id="check-male" name="gender" value="male" checked />
+              <input type="radio" id="check-male" name="gender" value="male" {% if s.gender == "male" %}checked{% endif %} />
               <label for="check-male">male</label>
             </div>
             <div class="gender">
-              <input type="radio" id="check-female" name="gender" value="female" checked/>
+              <input type="radio" id="check-female" name="gender" value="female" {% if s.gender == "female" %}checked{% endif %}/>
               <label for="check-female">Female</label>
             </div>
             <div class="gender">
-              <input type="radio" id="check-other" name="gender" value="others" checked/>
+              <input type="radio" id="check-other" name="gender" value="others" {% if s.gender == "others" %}checked{% endif %}/>
               <label for="check-others">Others</label>
             </div>
           </div>
@@ -126,12 +128,12 @@
             <div class="select-box">
               <select name="dept" required>
                   <option>Select</option>
-                <option value="Computer Science">Computer Science</option>
-                <option value="Commerce">Commerce</option>
-                <option value="English">English</option>
-                <option value="Management">Management</option>
-                <option value="Economics">Economics</option>
-                  <option value="Mass Communication ANd Journalism">Mass Communication And Journalism</option>
+                <option value="Computer Science" {% if "Computer Science" == s.departmentl or "Computer Science" == s.year or "Computer Science" == s.class_field %}selected{% endif %}>Computer Science</option>
+                <option value="Commerce" {% if "Commerce" == s.departmentl or "Commerce" == s.year or "Commerce" == s.class_field %}selected{% endif %}>Commerce</option>
+                <option value="English" {% if "English" == s.departmentl or "English" == s.year or "English" == s.class_field %}selected{% endif %}>English</option>
+                <option value="Management" {% if "Management" == s.departmentl or "Management" == s.year or "Management" == s.class_field %}selected{% endif %}>Management</option>
+                <option value="Economics" {% if "Economics" == s.departmentl or "Economics" == s.year or "Economics" == s.class_field %}selected{% endif %}>Economics</option>
+                  <option value="Mass Communication ANd Journalism" {% if "Mass Communication ANd Journalism" == s.departmentl or "Mass Communication ANd Journalism" == s.year or "Mass Communication ANd Journalism" == s.class_field %}selected{% endif %}>Mass Communication And Journalism</option>
               </select>
             </div>
 
@@ -141,16 +143,16 @@
             <div class="select-box">
               <select name="class" required>
                   <option>Select</option>
-                <option value="BCA">BCA</option>
-                <option value="BSC Computer Science"> BSC Computer Science</option>
-                <option value="B.Com CA">B.Com CA</option>
-                <option value="B.Com Finanace">B.Com Finanace</option>
-                <option value="BA English">BA English</option>
-                  <option value="BBA">BBA</option>
-                  <OPTION value="BA Economics">BA Economics</OPTION>
-                  <option value="BA Mass Communication And Journalism">BA Mass Communication And Journalism</option>
-                  <option value="M.Com">M.Com</option>
-                  <option value="MA English">MA English</option>
+                <option value="BCA" {% if "BCA" == s.departmentl or "BCA" == s.year or "BCA" == s.class_field %}selected{% endif %}>BCA</option>
+                <option value="BSC Computer Science" {% if "BSC Computer Science" == s.departmentl or "BSC Computer Science" == s.year or "BSC Computer Science" == s.class_field %}selected{% endif %}> BSC Computer Science</option>
+                <option value="B.Com CA" {% if "B.Com CA" == s.departmentl or "B.Com CA" == s.year or "B.Com CA" == s.class_field %}selected{% endif %}>B.Com CA</option>
+                <option value="B.Com Finanace" {% if "B.Com Finanace" == s.departmentl or "B.Com Finanace" == s.year or "B.Com Finanace" == s.class_field %}selected{% endif %}>B.Com Finanace</option>
+                <option value="BA English" {% if "BA English" == s.departmentl or "BA English" == s.year or "BA English" == s.class_field %}selected{% endif %}>BA English</option>
+                  <option value="BBA" {% if "BBA" == s.departmentl or "BBA" == s.year or "BBA" == s.class_field %}selected{% endif %}>BBA</option>
+                  <OPTION value="BA Economics" {% if "BA Economics" == s.departmentl or "BA Economics" == s.year or "BA Economics" == s.class_field %}selected{% endif %}>BA Economics</OPTION>
+                  <option value="BA Mass Communication And Journalism" {% if "BA Mass Communication And Journalism" == s.departmentl or "BA Mass Communication And Journalism" == s.year or "BA Mass Communication And Journalism" == s.class_field %}selected{% endif %}>BA Mass Communication And Journalism</option>
+                  <option value="M.Com" {% if "M.Com" == s.departmentl or "M.Com" == s.year or "M.Com" == s.class_field %}selected{% endif %}>M.Com</option>
+                  <option value="MA English" {% if "MA English" == s.departmentl or "MA English" == s.year or "MA English" == s.class_field %}selected{% endif %}>MA English</option>
               </select>
 
             </div>
@@ -161,11 +163,11 @@
             <div class="select-box">
               <select name="year" required>
                   <option>Select</option>
-                <option value="UG 1st Year">UG 1st Year</option>
-                <option value="UG 2nd Year">UG 2nd Year</option>
-                <option value="UG 3rd Year">UG 3rd Year</option>
-                <option value="PG 1st Year">PG 1st Year</option>
-                <option value="PG 2nd Year">PG 2nd Year</option>
+                <option value="UG 1st Year" {% if "UG 1st Year" == s.departmentl or "UG 1st Year" == s.year or "UG 1st Year" == s.class_field %}selected{% endif %}>UG 1st Year</option>
+                <option value="UG 2nd Year" {% if "UG 2nd Year" == s.departmentl or "UG 2nd Year" == s.year or "UG 2nd Year" == s.class_field %}selected{% endif %}>UG 2nd Year</option>
+                <option value="UG 3rd Year" {% if "UG 3rd Year" == s.departmentl or "UG 3rd Year" == s.year or "UG 3rd Year" == s.class_field %}selected{% endif %}>UG 3rd Year</option>
+                <option value="PG 1st Year" {% if "PG 1st Year" == s.departmentl or "PG 1st Year" == s.year or "PG 1st Year" == s.class_field %}selected{% endif %}>PG 1st Year</option>
+                <option value="PG 2nd Year" {% if "PG 2nd Year" == s.departmentl or "PG 2nd Year" == s.year or "PG 2nd Year" == s.class_field %}selected{% endif %}>PG 2nd Year</option>
               </select>
             </div>
 
