@@ -1,0 +1,66 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    font: 1rem/1.5 system-ui, sans-serif;
+    color: white;
+    background: #080710 url("../img/hero-bg.jpg") center / cover no-repeat;
+}
+
+main {
+    width: min(100%, 26rem);
+    min-width: 0;
+    padding: clamp(1.25rem, 5vw, 2.5rem);
+    background: rgba(8, 7, 16, 0.84);
+    backdrop-filter: blur(10px);
+    border: 1px solid #ffffff40;
+    border-radius: 0.75rem;
+    box-shadow: 0 1rem 3rem #0006;
+}
+
+h1 {
+    margin: 0;
+    text-align: center;
+}
+
+label {
+    display: block;
+    margin: 1.5rem 0 0.5rem;
+}
+
+input, button {
+    width: 100%;
+    padding: 0.75rem;
+    font: inherit;
+    border: 1px solid #ffffff80;
+    border-radius: 0.35rem;
+}
+
+input {
+    color: white;
+    background: #ffffff15;
+}
+
+button {
+    margin-top: 2rem;
+    color: #080710;
+    background: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 3px solid #89d9ff;
+    outline-offset: 3px;
+}
+
+[role="alert"] {
+    color: #ffb9b9;
+}
