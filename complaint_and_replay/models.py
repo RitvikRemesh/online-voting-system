@@ -10,7 +10,4 @@ class ComplaintAndReply(models.Model):
     time = models.TimeField()
 
     class Meta:
-        managed = False
         db_table = 'complaint_and_reply'
-
-

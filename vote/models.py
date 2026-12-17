@@ -12,7 +12,4 @@ class Vote(models.Model):
     vpost = models.CharField(max_length=45)
 
     class Meta:
-        managed = False
         db_table = 'vote'
-
-

@@ -8,6 +8,4 @@ class Percentage(models.Model):
     percentage = models.CharField(db_column='Percentage', max_length=50)  # Field name made lowercase.
 
     class Meta:
-        managed = False
         db_table = 'percentage'
-

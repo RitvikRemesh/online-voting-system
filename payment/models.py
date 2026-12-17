@@ -8,6 +8,4 @@ class Payment(models.Model):
     status = models.CharField(max_length=45)
 
     class Meta:
-        managed = False
         db_table = 'payment'
-

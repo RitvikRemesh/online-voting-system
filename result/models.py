@@ -11,7 +11,4 @@ class Result(models.Model):
     vote=models.ForeignKey(Vote,on_delete=models.CASCADE)
 
     class Meta:
-        managed = False
         db_table = 'result'
-
-

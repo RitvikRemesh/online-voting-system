@@ -10,5 +10,4 @@ class Login(models.Model):
     u_id = models.IntegerField()
 
     class Meta:
-        managed = False
         db_table = 'login'

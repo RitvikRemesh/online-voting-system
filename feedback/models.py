@@ -11,6 +11,4 @@ class Feedback(models.Model):
     time = models.TimeField()
 
     class Meta:
-        managed = False
         db_table = 'feedback'
-

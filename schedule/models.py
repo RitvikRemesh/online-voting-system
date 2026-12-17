@@ -8,8 +8,4 @@ class Schedule(models.Model):
     ending_time = models.TimeField()
 
     class Meta:
-        managed = False
         db_table = 'schedule'
-
-
-

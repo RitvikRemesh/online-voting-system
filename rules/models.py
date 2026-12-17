@@ -6,5 +6,4 @@ class Rules(models.Model):
     rules = models.CharField(max_length=45)
 
     class Meta:
-        managed = False
         db_table = 'rules'

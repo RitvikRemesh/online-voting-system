@@ -13,5 +13,4 @@ class Request(models.Model):
     time_of_submission = models.TimeField()
 
     class Meta:
-        managed = False
         db_table = 'request'
