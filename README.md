@@ -4,7 +4,7 @@ This Django 5.2 project runs a single student election per database. Each studen
 
 ## Local setup in PowerShell
 
-Use Python 3.12. From the repository root run the following commands.
+The project has been tested with Python 3.12. If you already have a working `.venv`, keep it. Installing another Python version with uv does not require recreating the environment. For a fresh setup, run the following commands from the repository root.
 
 ```powershell
 python -m venv .venv
@@ -21,6 +21,12 @@ The election dashboard uses its own Login table. Run this once for a fresh datab
 .venv/Scripts/python manage.py shell -c "from getpass import getpass; from login.models import Login; from django.contrib.auth.hashers import make_password; from django.contrib.auth.password_validation import validate_password; password=getpass(); validate_password(password); Login.objects.create(username='election-admin', password=make_password(password), type='admin', u_id=0)"
 .venv/Scripts/python manage.py runserver
 ```
+
+### Starting the development server
+
+After setup, run `npm run dev` from the repository root if you have Node.js and npm. This shortcut starts Django with debug enabled using the Python interpreter inside `.venv`. It needs no npm dependencies, virtual environment activation or changes to your Python PATH. Stop it with Ctrl+C. To use a different port, run `npm run dev -- 8001`.
+
+You can also use the Python runserver command above with `DJANGO_DEBUG=1`. Use only one launcher at a time.
 
 Open http://127.0.0.1:8000/ and sign in as **election-admin**. Register students using their phone numbers and individual initial passwords. Supply the following environment variables before starting the server for live integrations.
 

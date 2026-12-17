@@ -1,0 +1,7 @@
+{
+  "name": "online-voting-system",
+  "private": true,
+  "scripts": {
+    "dev": "node dev.cjs"
+  }
+}
