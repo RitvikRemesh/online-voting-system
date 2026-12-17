@@ -1,11 +1,12 @@
+from login.access import admin_only, student_only
 from django.urls import path
 from complaint_and_replay import views
 
 
 urlpatterns=[
-    path('complaint/',views.post_complaint),
-    path('reply/<int:idd>',views.post_replay),
-    path('view/',views.view_complaint),
-    path('viewreplay/',views.view_replay),
+    path('complaint/',student_only(views.post_complaint)),
+    path('reply/<int:idd>',admin_only(views.post_replay)),
+    path('view/',admin_only(views.view_complaint)),
+    path('viewreplay/',student_only(views.view_replay)),
 
 ]

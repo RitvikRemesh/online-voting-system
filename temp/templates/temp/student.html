@@ -43,16 +43,16 @@
     <div class="container d-flex align-items-center justify-content-between position-relative">
 
      <!--  <div class="logo">
-        <h1 class="text-light"><a href="index.html"><span>ONLINE VOTING SYSTEM</span></a></h1> -->
+        <h1 class="text-light"><a href="/"><span>ONLINE VOTING SYSTEM</span></a></h1> -->
         <!-- Uncomment below if you prefer to use an image logo -->
-        <!-- <a href="index.html"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>-->
+        <!-- <a href="/"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>-->
       </div>
 
       <nav id="navbar" class="navbar">
         <ul>
           <li><a class="nav-link scrollto active" href="/temp/student/">HOME</a></li>
           <li><a class="nav-link scrollto" href="#about">ABOUT</a></li>
-          <li><a class="nav-link scrollto" href="/temp/request_voting/position/">VOTE</a></li>
+          <li><a class="nav-link scrollto" href="/request_voting/position/">VOTE</a></li>
 {#            <li><a class="nav-link scrollto" href="/payment/payment/">PAYMENT</a></li>#}
          
 {#          <li><a class="nav-link scrollto" href="/request_voting/request/">REQUEST CANDIDATE AND VIEW STATUS</a></li>#}
@@ -61,7 +61,7 @@
           <li><a class="nav-link scrollto" href="/rules/rule_view/">RULES</a></li>
             <li><a class="nav-link scrollto" href="/feedback/feedback/">FEEDBACK</a></li>
             <li><a class="nav-link scrollto" href="">POSITION</a></li>
-          <!-- <li><a class="nav-link scrollto" href="#services">LOGOUT</a></li> -->
+          <!-- <li><form method="post" action="/login/logout/">{% csrf_token %}<button class="btn btn-light">Logout</button></form></li> -->
           <!-- <li><a class="nav-link scrollto" href="#portfolio">Portfolio</a></li> -->
          <!--  <li><a class="nav-link scrollto" href="#team">Team</a></li> -->
             <li class="dropdown"><a href="#"><span>COMPLAINT AND REPLY</span> <i class="bi bi-chevron-down"></i></a>
@@ -76,11 +76,11 @@
          <li class="dropdown"><a href="#"><span>VIEW</span> <i class="bi bi-chevron-down"></i></a>
             <ul>
               <li><a href="/schedule/view/">View Schedule</a></li>
-               <li><a href="request_voting/uu/">View Candidate</a></li>
+               <li><a href="/request_voting/uu/">View Candidate</a></li>
                 <li><a href="/vote/stdview/#oo">Voting Result</a></li>
 {#                 <li><a href="/student/stviewwww/">View student</a></li>#}
                 <li><a href="/request_voting/request/">Request Candidate</a></li>
-                <li><a href="/temp/request_voting/view/">View Request Status</a></li>
+                <li><a href="/request_voting/view/">View Request Status</a></li>
 
               <!--  <li><a href="#">View Complaint and Replay</a></li> -->
                <!--  <li><a href="#">View Feedback</a></li> -->
@@ -88,7 +88,7 @@
           </li>
           <nav id="navbar" class="navbar">
              <ul>
-               <li><a class="nav-link scrollto" href="/temp/home/">LOGOUT</a></li>
+               <li><form method="post" action="/login/logout/">{% csrf_token %}<button class="btn btn-light">Logout</button></form></li>
                </ul>
           </li>
 
@@ -303,7 +303,7 @@
 {#        <div class="text-center">#}
 {#          <!-- <h3>LOGIN</h3>#}
 {#          <!-- <p> Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p> -->#}
-{#          <a class="cta-btn" href="/temp/home/">LOGOUT</a>#}
+{#          <form method="post" action="/login/logout/">{% csrf_token %}<button class="btn btn-light">Logout</button></form>#}
 {#        </div>#}
 {##}
 {#      </div>#}

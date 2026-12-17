@@ -1,13 +1,14 @@
+from login.access import admin_only
 from django.urls import path
 from student import views
 
 urlpatterns = [
-    path('mng_candidate/', views.manage_candidate),
-    path('mng student/',views.manage_student),
-    path('student/', views.post_student),
-    path('stviewwww/', views.view_student),
-    path('stdeww/',views.vview_student),
-    path('update/<int:idd>',views.update)
+    path('mng_candidate/', admin_only(views.manage_candidate)),
+    path('mng student/',admin_only(views.manage_student)),
+    path('student/', admin_only(views.post_student)),
+    path('stviewwww/', admin_only(views.view_student)),
+    path('stdeww/',admin_only(views.vview_student)),
+    path('update/<int:idd>',admin_only(views.update))
 
 
 ]

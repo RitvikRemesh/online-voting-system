@@ -1,9 +1,10 @@
+from login.access import admin_only, student_only
 from django.urls import path
 from payment import views
 
 urlpatterns = [
-    path('payment/', views.post_payment),
-    path('payment_view/', views.view_payment),
+    path('payment/', student_only(views.post_payment)),
+    path('payment_view/', admin_only(views.view_payment)),
 
 
 ]

@@ -1,9 +1,10 @@
+from login.access import admin_only, student_only
 from django.urls import path
 from rules import views
 
 urlpatterns = [
-    path('rules/', views.post_rules),
-    path('rule_view/',views.view_rules)
+    path('rules/', admin_only(views.post_rules)),
+    path('rule_view/',student_only(views.view_rules))
 
 
 ]
