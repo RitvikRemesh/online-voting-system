@@ -7,7 +7,7 @@
 <body>
 <center><h1>OTP</h1>
     <table>
-        <form method="post">
+        {% if invalid %}<p>Incorrect code. Try again.</p>{% endif %}<form method="post">
             {% csrf_token %}
             <th><input type="text" name="otp"></th>
             <th><input type="submit" value="add"></th>
