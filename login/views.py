@@ -31,7 +31,10 @@ def send_code(phone, code):
 def start_session(request, account):
     request.session.flush()
     rotate_token(request)
-    request.session.update({"role": account.type, "u_id": account.u_id, "account": account.pk})
+    request.session.update({
+        "role": account.type, "u_id": account.u_id, "account": account.pk,
+        "auth_hash": account.session_hash(),
+    })
     return redirect(f"/temp/{account.type}/")
 
 
@@ -49,27 +52,30 @@ def login(request):
             if student:
                 if not send_code(student.phone_no, code):
                     return HttpResponse("SMS unavailable. Contact the administrator.", status=503)
-                request.session["challenge"] = [account.pk, student.phone_no, code, time.time()+300, 5]
+                request.session["challenge"] = [account.pk, student.phone_no, code, time.time() + 300, 5, account.session_hash()]
                 return redirect("/login/otp/")
     return render(request, "login/login.html", {"msg": "Invalid login details."})
 
 
 def generate(request):
     challenge = request.session.get("challenge")
-    if not challenge or time.time() >= challenge[3]:
+    if not challenge or len(challenge) != 6 or time.time() >= challenge[3]:
         request.session.pop("challenge", None)
         return redirect("/login/login/")
     if request.method == "POST":
-        pk, phone, code, expiry, tries = challenge
+        pk, phone, code, expiry, tries, auth_hash = challenge
         entered = request.POST.get("otp", "")
         if secrets.compare_digest(entered.encode(), code.encode()):
             account = Login.objects.filter(pk=pk, type="student", username=phone).first()
-            if account and Student.objects.filter(pk=account.u_id, phone_no=phone).exists():
+            if not account or not secrets.compare_digest(auth_hash, account.session_hash()):
+                request.session.flush()
+                return redirect("/login/login/")
+            if Student.objects.filter(pk=account.u_id, phone_no=phone).exists():
                 return start_session(request, account)
         if tries <= 1:
             request.session.flush()
             return redirect("/login/login/")
-        request.session["challenge"] = [pk, phone, code, expiry, tries-1]
+        request.session["challenge"] = [pk, phone, code, expiry, tries - 1, auth_hash]
     return render(request, "login/otp.html", {"invalid": request.method == "POST"})
 
 

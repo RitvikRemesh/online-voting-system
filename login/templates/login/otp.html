@@ -1,19 +1,23 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Verify student login</title>
 </head>
 <body>
-<center><h1>OTP</h1>
-    <table>
-        {% if invalid %}<p>Incorrect code. Try again.</p>{% endif %}<form method="post">
-            {% csrf_token %}
-            <th><input type="text" name="otp"></th>
-            <th><input type="submit" value="add"></th>
-            <p style="color: red">Enter your otp within 5 min</p>
-        </form>
-    </table>
-</center>
+<main>
+    <h1>Verify student login</h1>
+    <p>Enter the six-digit code sent to your phone within five minutes.</p>
+    {% if invalid %}<p role="alert">Incorrect code. Try again.</p>{% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <label for="otp">Verification code</label>
+        <input id="otp" name="otp" inputmode="numeric" autocomplete="one-time-code"
+               pattern="[0-9]{6}" maxlength="6" required>
+        <button type="submit">Verify</button>
+    </form>
+    <a href="/login/login/">Start again</a>
+</main>
 </body>
 </html>

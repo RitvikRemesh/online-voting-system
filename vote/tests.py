@@ -44,6 +44,7 @@ class ElectionTests(TestCase):
 
     def sign_in(self, account):
         session = self.client.session
+        session["auth_hash"] = account.session_hash()
         session.update({"role": account.type, "account": account.pk, "u_id": account.u_id})
         session.save()
 
@@ -172,3 +173,23 @@ class ElectionTests(TestCase):
         data = {"time": "11:00", "etime": "10:00", "dte": "2026-02-01"}
         self.assertEqual(self.client.post("/schedule/schedule/", data).status_code, 400)
         self.assertEqual(Schedule.objects.count(), 1)
+
+    def test_password_change_revokes_voting_session(self):
+        self.login.password = make_password("new secret")
+        self.login.save()
+        self.assertRedirects(self.client.post(self.url), "/login/login/")
+        self.assertNotIn("account", self.client.session)
+        self.assertFalse(Vote.objects.exists())
+
+    @patch("login.views.send_code", return_value=True)
+    def test_password_change_revokes_pending_code(self, send):
+        self.client.post("/login/login/", {"unm": self.login.username, "psw": "secret"})
+        self.login.password = make_password("new secret")
+        self.login.save()
+        self.assertRedirects(self.client.post("/login/otp/", {"otp": send.call_args.args[1]}),
+                             "/login/login/")
+        self.assertNotIn("account", self.client.session)
+        self.assertNotIn("challenge", self.client.session)
+
+    def test_empty_candidate_list(self):
+        self.assertContains(self.client.get("/request_voting/cdv/1"), "No approved candidates")

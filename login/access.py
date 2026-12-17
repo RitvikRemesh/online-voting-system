@@ -1,4 +1,5 @@
 from functools import wraps
+from secrets import compare_digest
 
 from django.http import HttpResponseForbidden
 from django.shortcuts import redirect
@@ -21,6 +22,8 @@ def require_role(role):
             account = Login.objects.filter(
                 pk=session["account"], type=role, u_id=session.get("u_id")
             ).first()
+            if account and not compare_digest(session.get("auth_hash", ""), account.session_hash()):
+                account = None
             if account and role == "student":
                 request.student = Student.objects.filter(
                     pk=account.u_id, phone_no=account.username
