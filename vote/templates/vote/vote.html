@@ -92,11 +92,11 @@
 {#          <label>Candidate</label>#}
           <div class="input-box">
             <label>Candidate name</label>
-            <input type="tel" value="{{ b.student.name }}" required pattern="[0-9]{10}" minlength="10" maxlength="10" readonly/>
+            <input type="text" value="{{ b.student.name }}" readonly/>
           </div>
              <div class="input-box">
             <label>Voting Position</label>
-            <input type="tel" value="{{ b.position }}" required pattern="[0-9]{10}" minlength="10" maxlength="10" readonly/>
+            <input type="text" value="{{ b.position }}" readonly/>
           </div>
 {#          </div>#}
 {#          </div>#}
@@ -117,4 +117,3 @@
     </section>
   </body>
 </html>
-

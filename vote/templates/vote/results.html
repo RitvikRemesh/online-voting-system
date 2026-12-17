@@ -1,0 +1,19 @@
+{% extends base %}
+{% block base1 %}
+<section class="container" id="oo">
+  <h1>Voting results</h1>
+  {% for position, total, entries in groups %}
+    <h2>{{ position }} ({{ total }} vote{{ total|pluralize }})</h2>
+    <table class="table">
+      <thead><tr><th>Candidate</th><th>Votes</th><th>Share</th></tr></thead>
+      <tbody>
+        {% for candidate in entries %}
+          <tr><td>{{ candidate.student.name }}</td><td>{{ candidate.total }}</td>
+            <td><progress max="100" value="{{ candidate.share }}"></progress>
+              {{ candidate.share|floatformat:1 }}%</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% empty %}<p>No eligible candidates yet.</p>{% endfor %}
+</section>
+{% endblock %}

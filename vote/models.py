@@ -12,4 +12,7 @@ class Vote(models.Model):
     vpost = models.CharField(max_length=45)
 
     class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["student", "vpost"], name="one_vote_per_position"),
+        ]
         db_table = 'vote'
