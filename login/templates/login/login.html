@@ -177,12 +177,13 @@ input{
     <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
         <h3>Login Here</h3>
+        {% if msg %}<p role="alert">{{ msg }}</p>{% endif %}
 
         <label for="username">Username</label>
         <input type="text" name="unm" placeholder="PHONE" id="username">
 
         <label for="password">Password</label>
-        <input type="password" name="psw" placeholder="YYY-MM-DD" id="password">
+        <input type="password" name="psw" placeholder="Password" id="password">
 
         <input type="submit" name="btn" value="LOGIN" class="sub-btn" >
     </form>

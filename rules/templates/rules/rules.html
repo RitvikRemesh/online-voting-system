@@ -14,7 +14,7 @@
 {#          <table>#}
 {#               <tr>#}
 {#                    <td>RULES</td>#}
-{#                    <td><textarea id="RULE" class="form-control border-black" style="border-radius: 20px;height: 50px;background-color:lightblue" name="name" rows="15" cols="60"></textarea></td>#}
+{#                    <td><textarea required maxlength="45" id="RULE" class="form-control border-black" style="border-radius: 20px;height: 50px;background-color:lightblue" name="name" rows="15" cols="60"></textarea></td>#}
 {#               </tr>#}
 {##}
 {#                    <td></td>#}
@@ -73,15 +73,13 @@
           {% csrf_token %}
               <table>
                <tr>
-                    <td><center><textarea id="RULE" class="form-control border-black" style="border-radius: 10px;height: 100px" name="RULE" rows="5" cols="98"> </textarea></center></td>
+                    <td><center><textarea required maxlength="45" id="RULE" class="form-control border-black" style="border-radius: 10px;height: 100px" name="RULE" rows="5" cols="98"></textarea></center></td>
                </tr>
               </table>
 
 
-              <button><input type="submit" name="btn" value="submit" style="border: none;background: rgb(130, 106, 251);color: white;" required></button>
+              <button type="submit">submit</button>
       </form>
     </section>
   </body>
 </html>
-
-

@@ -1,12 +1,15 @@
-from django.shortcuts import render
+from django.http import HttpResponseBadRequest
+from django.shortcuts import redirect, render
 from rules.models import Rules
 
-# Create your views here.
 def post_rules(request):
     if request.method == 'POST':
         obj=Rules()
-        obj.rules=request.POST.get('RULE')
+        obj.rules = request.POST.get("RULE", "").strip()
+        if not 1 <= len(obj.rules) <= 45:
+            return HttpResponseBadRequest("Enter 1 to 45 characters.")
         obj.save()
+        return redirect("/temp/admin/")
     return render(request,'rules/rules.html')
 
 

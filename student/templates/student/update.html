@@ -7,8 +7,7 @@
 {#	<center>#}
 {#     <h1>student</h1>#}
 {#     <form method="post">#}
-{#         {% csrf_token %}
-          <label>New password (leave blank to keep)<input type="password" autocomplete="new-password" name="password" minlength="8" ></label>#}
+
 {#     	<table><tr>#}
 {#     		<td>name</td>#}
 {#     		<td><input type="text" name="txt" value="{{ s.name }}"></td>#}
@@ -173,7 +172,7 @@
 
           </div>
         </div>
-              <button><input type="submit" name="smt" value="submit" style="border: none;background: rgb(130, 106, 251);color: white;"></button>
+              <button type="submit">submit</button>
       </form>
     </section>
   </body>

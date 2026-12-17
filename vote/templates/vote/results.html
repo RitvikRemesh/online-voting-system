@@ -1,6 +1,6 @@
 {% extends base %}
 {% block base1 %}
-<section class="container" id="oo">
+<section class="container">
   <h1>Voting results</h1>
   {% for position, total, entries in groups %}
     <h2>{{ position }} ({{ total }} vote{{ total|pluralize }})</h2>

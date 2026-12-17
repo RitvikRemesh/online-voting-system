@@ -13,7 +13,7 @@
 {#          <table>#}
 {#               <tr>#}
 {#                    <td>REPLAY</td>#}
-{#                    <td><textarea id="REPLAY" name="name" rows="4" cols="50"></textarea></td>#}
+{#                    <td><textarea required maxlength="45" id="REPLAY" name="name" rows="4" cols="50"></textarea></td>#}
 {#               </tr>#}
 {#               <tr>#}
 {#                    <td></td>#}
@@ -69,12 +69,12 @@
           {% csrf_token %}
               <table>
                <tr>
-                    <td><center><textarea id="REPLAY" class="form-control border-black" style="border-radius: 10px;height: 100px" name="name" rows="5" cols="98"> </textarea></center></td>
+                    <td><center><textarea required maxlength="45" id="REPLAY" class="form-control border-black" style="border-radius: 10px;height: 100px" name="name" rows="5" cols="98"></textarea></center></td>
                </tr>
               </table>
 
 
-              <button><input type="submit" name="btn" value="submit" style="border: none;background: rgb(130, 106, 251);color: white;" required></button>
+              <button type="submit">submit</button>
       </form>
     </section>
   </body>

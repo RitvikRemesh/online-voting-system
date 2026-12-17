@@ -1,28 +1,35 @@
-from django.shortcuts import render
+from django.http import HttpResponseBadRequest
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 from complaint_and_replay.models import ComplaintAndReply
-import datetime
 
-# Create your views here.
+
 
 
 def post_complaint(request):
     ss=request.session["u_id"]
     if request.method=='POST':
         obj=ComplaintAndReply()
-        obj.complaint=request.POST.get('name')
-        obj.date=datetime.datetime.today()
+        obj.complaint = request.POST.get("name", "").strip()
+        if not 1 <= len(obj.complaint) <= 45:
+            return HttpResponseBadRequest("Enter 1 to 45 characters.")
+        now = timezone.localtime()
+        obj.date = now.date()
         obj.reply='pending'
         obj.student_id=ss
-        obj.time=datetime.datetime.now()
+        obj.time = now.time()
         obj.save()
+        return redirect("/temp/student/")
     return render(request, 'complaint_and_replay/complaint.html')
 
 def post_replay(request,idd):
     if request.method=='POST':
-        obj = ComplaintAndReply.objects.get(complaint_id=idd)
-        obj.reply=request.POST.get('name')
+        obj = get_object_or_404(ComplaintAndReply, pk=idd)
+        obj.reply = request.POST.get("name", "").strip()
+        if not 1 <= len(obj.reply) <= 45:
+            return HttpResponseBadRequest("Enter 1 to 45 characters.")
         obj.save()
-        return view_complaint(request)
+        return redirect("/complaint_and_replay/view/")
     return render(request, 'complaint_and_replay/replay.html')
 
 def view_complaint(request):
