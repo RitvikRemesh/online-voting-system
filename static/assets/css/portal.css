@@ -84,3 +84,11 @@ header button:hover { background: #d6fa83; }
 .skip:focus { top: 0; }
 :focus-visible { outline: 3px solid #1663cc; outline-offset: 4px; }
 .hero :focus-visible { outline-color: white; }
+
+@media print {
+    header, footer, .skip, .hero img, .action { display: none; }
+    body, .hero { background: white; color: black; }
+    .hero { display: block; padding: 0; }
+    .hero p { color: black; }
+    .groups section { break-inside: avoid; }
+}
