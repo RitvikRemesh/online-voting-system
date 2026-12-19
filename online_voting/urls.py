@@ -16,22 +16,22 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from django.urls import include
-from temp import views
+from apps.portal import views
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('complaint_and_replay/', include('complaint_and_replay.url')),
-    path('feedback/',include('feedback.url')),
-    path('login/',include('login.url')),
-    path('payment/',include('payment.url')),
-    path('request_voting/',include('request_voting.url')),
-    path('result/',include('result.url')),
-    path('rules/',include('rules.url')),
-    path('schedule/',include('schedule.url')),
-    path('student/',include('student.url')),
-    path('vote/',include('vote.url')),
-    path('voting_percentage/',include('voting_percentage.url')),
-    path('temp/',include('temp.url')),
-    path('payrazor/',include('paymentrazor.urls')),
+    path('complaint_and_replay/', include('apps.complaint_and_replay.urls')),
+    path('feedback/',include('apps.feedback.urls')),
+    path('login/',include('apps.login.urls')),
+    path('payment/',include('apps.payment.urls')),
+    path('request_voting/',include('apps.request_voting.urls')),
+    path('result/',include('apps.result.urls')),
+    path('rules/',include('apps.rules.urls')),
+    path('schedule/',include('apps.schedule.urls')),
+    path('student/',include('apps.student.urls')),
+    path('vote/',include('apps.vote.urls')),
+    path('voting_percentage/',include('apps.voting_percentage.urls')),
+    path('temp/',include('apps.portal.urls')),
+    path('payrazor/',include('apps.paymentrazor.urls')),
     path('',views.home),
 
 ]

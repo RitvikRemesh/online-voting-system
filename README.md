@@ -2,6 +2,16 @@
 
 This Django 5.2 project runs a single student election per database. Each student can apply for one position and vote once per eligible position across all scheduled windows. Department and year determine representative eligibility. Other positions are open to all students. Polls include the opening time and exclude the closing time.
 
+## Repository layout
+
+- `apps/` contains the Django applications. Each app owns its models, views, URL routes, migrations, tests and templates.
+- `apps/portal/` serves the home page and dashboards. The existing `/temp/` routes, `temp` app label and `temp/` template namespace remain compatible.
+- `online_voting/` contains settings, root URL routing and the ASGI and WSGI entry points.
+- `static/assets/` contains shared stylesheets, scripts, images and vendor assets.
+- `scripts/` contains the development server launcher used by npm.
+
+Run management commands from the repository root. Use dotted package paths for individual test suites, such as `python manage.py test apps.vote`.
+
 ## Local setup in PowerShell
 
 The project has been tested with Python 3.12. If you already have a working `.venv`, keep it. Installing another Python version with uv does not require recreating the environment. For a fresh setup, run the following commands from the repository root.
@@ -18,7 +28,7 @@ $env:DJANGO_SECRET_KEY = (.venv/Scripts/python -c "import secrets; print(secrets
 The election dashboard uses its own Login table. Run this once for a fresh database and enter a strong, unique password at the prompt.
 
 ```powershell
-.venv/Scripts/python manage.py shell -c "from getpass import getpass; from login.models import Login; from django.contrib.auth.hashers import make_password; from django.contrib.auth.password_validation import validate_password; password=getpass(); validate_password(password); Login.objects.create(username='election-admin', password=make_password(password), type='admin', u_id=0)"
+.venv/Scripts/python manage.py shell -c "from getpass import getpass; from apps.login.models import Login; from django.contrib.auth.hashers import make_password; from django.contrib.auth.password_validation import validate_password; password=getpass(); validate_password(password); Login.objects.create(username='election-admin', password=make_password(password), type='admin', u_id=0)"
 .venv/Scripts/python manage.py runserver
 ```
 
