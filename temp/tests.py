@@ -32,7 +32,10 @@ class PortalTests(SimpleTestCase):
             page = render_to_string(f"temp/{role}.html")
             for href in re.findall(r'<a [^>]*href="([^"]+)"', page):
                 with self.subTest(role=role, href=href):
-                    resolve(unquote(urlsplit(href).path))
+                    if href.startswith("#"):
+                        self.assertIn(f'id="{href[1:]}"', page)
+                    else:
+                        resolve(unquote(urlsplit(href).path))
 
     def test_dashboard_logout(self):
         for role in ("admin", "student"):
@@ -40,3 +43,10 @@ class PortalTests(SimpleTestCase):
             page = render_to_string(f"temp/{role}.html", request=request)
             self.assertEqual(page.count('method="post" action="/login/logout/"'), 1)
             self.assertIn('name="csrfmiddlewaretoken"', page)
+
+    def test_verification_form(self):
+        page = render_to_string("login/otp.html", {"invalid": True})
+        self.assertIn('autocomplete="one-time-code"', page)
+        self.assertIn('name="otp"', page)
+        self.assertIn('role="alert"', page)
+        self.assertIn('href="/login/login/"', page)
