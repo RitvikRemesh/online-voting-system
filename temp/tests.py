@@ -20,3 +20,9 @@ class PortalTests(SimpleTestCase):
         self.assertIn('href="/request_voting/position/"', page)
         self.assertIn('href="/vote/stdview/#oo"', page)
         self.assertNotIn("/student/mng", page)
+
+    def test_admin_actions(self):
+        page = render_to_string("temp/admin.html")
+        self.assertIn('href="/schedule/schedule/"', page)
+        self.assertIn('href="/student/mng%20student/"', page)
+        self.assertNotIn("/request_voting/position/", page)
