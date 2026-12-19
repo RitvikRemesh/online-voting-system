@@ -1,7 +1,4 @@
-* {
-    box-sizing: border-box;
-}
-
+* { box-sizing: border-box; }
 body {
     margin: 0;
     min-height: 100vh;
@@ -10,57 +7,33 @@ body {
     place-items: center;
     padding: 1rem;
     font: 1rem/1.5 system-ui, sans-serif;
-    color: white;
-    background: #080710 url("../img/hero-bg.jpg") center / cover no-repeat;
+    color: #103936;
+    background: #103936;
 }
-
 main {
-    width: min(100%, 26rem);
+    width: min(100%, 28rem);
     min-width: 0;
     padding: clamp(1.25rem, 5vw, 2.5rem);
-    background: rgba(8, 7, 16, 0.84);
-    backdrop-filter: blur(10px);
-    border: 1px solid #ffffff40;
-    border-radius: 0.75rem;
-    box-shadow: 0 1rem 3rem #0006;
+    background: #f5f6ef;
+    border-radius: 1.5rem;
 }
-
-h1 {
-    margin: 0;
-    text-align: center;
-}
-
-label {
-    display: block;
-    margin: 1.5rem 0 0.5rem;
-}
-
+a { color: #146353; }
+h1 { line-height: 1.15; }
+label { display: block; margin: 1.5rem 0 .5rem; }
 input, button {
     width: 100%;
-    padding: 0.75rem;
+    padding: .85rem;
     font: inherit;
-    border: 1px solid #ffffff80;
-    border-radius: 0.35rem;
+    border: 1px solid #627973;
+    border-radius: .5rem;
 }
-
-input {
-    color: white;
-    background: #ffffff15;
-}
-
 button {
-    margin-top: 2rem;
-    color: #080710;
-    background: white;
-    font-weight: 600;
+    margin: 2rem 0 1rem;
+    color: #103936;
+    background: #d6fa83;
+    font-weight: 700;
     cursor: pointer;
 }
-
-:focus-visible {
-    outline: 3px solid #89d9ff;
-    outline-offset: 3px;
-}
-
-[role="alert"] {
-    color: #ffb9b9;
-}
+button:hover { background: #beea59; }
+:focus-visible { outline: 3px solid #1663cc; outline-offset: 3px; }
+[role="alert"] { color: #a12525; font-weight: 600; }
