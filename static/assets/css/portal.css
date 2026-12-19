@@ -74,3 +74,13 @@ h2 { font-size: 1.25rem; }
 .groups a::after { content: "↗"; float: right; }
 header button { background: #e0e8de; }
 header button:hover { background: #d6fa83; }
+
+.skip {
+    position: absolute;
+    top: -10rem;
+    background: white;
+    padding: 1rem;
+}
+.skip:focus { top: 0; }
+:focus-visible { outline: 3px solid #1663cc; outline-offset: 4px; }
+.hero :focus-visible { outline-color: white; }
