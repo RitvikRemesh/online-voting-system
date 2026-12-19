@@ -33,3 +33,10 @@ class PortalTests(SimpleTestCase):
             for href in re.findall(r'<a [^>]*href="([^"]+)"', page):
                 with self.subTest(role=role, href=href):
                     resolve(unquote(urlsplit(href).path))
+
+    def test_dashboard_logout(self):
+        for role in ("admin", "student"):
+            request = RequestFactory().get(f"/temp/{role}/")
+            page = render_to_string(f"temp/{role}.html", request=request)
+            self.assertEqual(page.count('method="post" action="/login/logout/"'), 1)
+            self.assertIn('name="csrfmiddlewaretoken"', page)
