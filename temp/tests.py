@@ -14,3 +14,9 @@ class PortalTests(SimpleTestCase):
                 self.assertContains(page, "Sign in to vote")
                 self.assertContains(page, "Review the election")
                 self.assertContains(page, 'href="/login/login/"')
+
+    def test_student_actions(self):
+        page = render_to_string("temp/student.html")
+        self.assertIn('href="/request_voting/position/"', page)
+        self.assertIn('href="/vote/stdview/#oo"', page)
+        self.assertNotIn("/student/mng", page)
