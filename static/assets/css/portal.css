@@ -49,3 +49,28 @@ h2 { font-size: 1.25rem; }
     .hero { grid-template-columns: 1fr; }
     .hero img { display: none; }
 }
+
+.groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+.groups section {
+    background: white;
+    border: 1px solid #d6dfd6;
+    border-radius: 1rem;
+    padding: 1.5rem;
+}
+.groups p { margin-top: .5rem; }
+.groups a {
+    display: block;
+    padding: .85rem 0;
+    border-bottom: 1px solid #dae3de;
+    color: #146353;
+    text-decoration: none;
+}
+.groups a:hover { text-decoration: underline; }
+.groups a::after { content: "↗"; float: right; }
+header button { background: #e0e8de; }
+header button:hover { background: #d6fa83; }
