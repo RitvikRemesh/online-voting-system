@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: #f5f6ef;
+    color: #142d2b;
+    font: 1rem/1.55 system-ui, sans-serif;
+}
+a { color: inherit; text-underline-offset: .22em; }
+header, main, footer { width: min(1100px, 92%); margin: auto; }
+header, .brand {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    font-weight: 750;
+}
+header { justify-content: space-between; padding: 1.5rem 0; flex-wrap: wrap; }
+.brand { text-decoration: none; }
+footer { padding: 2rem 0; border-top: 1px solid #ced7cd; margin-top: 3rem; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 4.5rem); line-height: 1.06; letter-spacing: -.05em; }
+h2 { font-size: 1.25rem; }
