@@ -26,3 +26,10 @@ class PortalTests(SimpleTestCase):
         self.assertIn('href="/schedule/schedule/"', page)
         self.assertIn('href="/student/mng%20student/"', page)
         self.assertNotIn("/request_voting/position/", page)
+
+    def test_dashboard_links_resolve(self):
+        for role in ("admin", "student"):
+            page = render_to_string(f"temp/{role}.html")
+            for href in re.findall(r'<a [^>]*href="([^"]+)"', page):
+                with self.subTest(role=role, href=href):
+                    resolve(unquote(urlsplit(href).path))
