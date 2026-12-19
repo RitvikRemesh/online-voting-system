@@ -19,3 +19,33 @@ footer { padding: 2rem 0; border-top: 1px solid #ced7cd; margin-top: 3rem; }
 h1, h2, p { margin: 0; }
 h1 { font-size: clamp(2rem, 6vw, 4.5rem); line-height: 1.06; letter-spacing: -.05em; }
 h2 { font-size: 1.25rem; }
+
+.hero {
+    background: #103936;
+    color: white;
+    border-radius: 1.6rem;
+    padding: clamp(1.5rem, 6vw, 5rem);
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+    gap: 2rem;
+}
+.hero img { width: 100%; }
+.hero p { margin: 1.25rem 0; max-width: 44ch; color: #d8e7df; }
+.action, header button {
+    display: inline-block;
+    border-radius: 2rem;
+    padding: .8rem 1.4rem;
+    background: #d6fa83;
+    color: #103936;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    border: 0;
+    cursor: pointer;
+}
+.action:hover { background: white; }
+@media (max-width: 640px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero img { display: none; }
+}
